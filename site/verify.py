@@ -1,7 +1,7 @@
 """Smoke-test the rendered reader routes, including nested notes and fragments."""
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 root = Path(__file__).parent.resolve() / "public"
 
@@ -40,6 +40,28 @@ for path, page in pages.items():
                 errors.append(f"{path.name}: missing {link}")
         elif url.fragment and unquote(url.fragment) not in pages[dest].ids:
             errors.append(f"{path.name}: bad anchor {link}")
+
+# Use actual filenames, including spaces, rather than the normalized Quartz slugs.
+vault = root.parent.parent / "wiki"
+prefix = "https://github.com/MathStruct/wiki-template/blob/main/wiki/"
+for note in vault.rglob("*.md"):
+    rel = note.relative_to(vault)
+    if rel.parts[0] in ("Templates", ".obsidian", ".trash", "private"):
+        continue
+    source = prefix + quote(rel.as_posix())
+    matches = [page for page in pages.values() if source in page.links]
+    if len(matches) != 1:
+        errors.append(f"{note}: expected a unique source link")
+        continue
+    if rel.parts[0] == "Planned":
+        continue
+    meta, body = note.read_text().split("---", 2)[1:]
+    if "kind: concept" in meta or "kind: result" in meta:
+        first = "Definition" if "kind: concept" in meta else "Statement"
+        assert body.strip().startswith("## " + first + "\n"), note
+        if first == "Definition":
+            assert body.index("## Properties") < body.index("## Intuition"), note
+        assert "#intuition" in matches[0].links, note
 
 assert "Functor#definition" in pages[root / "index.html"].html
 assert "reading-guide" in pages[root / "Functor.html"].html

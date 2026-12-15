@@ -6,13 +6,13 @@ Use a fresh context. Supply the draft, sources and linked definitions. For migra
 Act as two readers. Label this a simulated review.
 
 Learner: assume only [background]. Quote the first line where more is
-required. Answer the opening question and independently solve one changed
+required. Use the Intuition shortcut if present. Answer the motivating question and independently solve one changed
 case, with intermediate steps. List every mandatory click. Would any
 unfinished note stop you? Identify the first place the analogy could teach
 a false equality. Change exactly one condition and recompute. State where
 a learner can stop and what remains advanced.
 
-Specialist: start at [heading link]. Reconstruct the exact claim without
+Specialist: verify that concepts open with Definition then Properties and results with Statement and consequences. Start at [heading link]. Reconstruct the exact claim without
 the introduction. Compare each consequential claim to [primary evidence].
 For each, give the location, support (source, derivation, illustration,
 unresolved), missing conditions and smallest correction. Try to falsify the

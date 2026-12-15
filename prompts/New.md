@@ -18,7 +18,7 @@ optional links and a worked example. Use the smallest example that reveals
 a likely misunderstanding. Identify any missing evidence before drafting.
 
 Then give the proposed path and complete Markdown for one note. Use a stable
-unused ID, draft status and canonical links. Answer the motivating question
+unused ID, draft status and canonical links. For concepts start with Definition then Properties. For results start with Statement and immediate consequences. Follow these with Intuition and worked examples. Answer the motivating question
 without a required detour. Make the formal section readable by direct link.
 Translate one sentence of the analogy into a formal condition. State
 where the analogy fails. Show the action on a morphism or input, including

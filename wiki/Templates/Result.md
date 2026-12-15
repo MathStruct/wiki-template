@@ -6,11 +6,15 @@ status: draft
 requires: []
 ---
 
-What prediction does the result let us make? Try a simple case.
-
 ## Statement
 
 Give the domain, assumptions, quantifiers and conclusion. Identify the direction of every implication.
+
+State the immediate consequence or boundary of the result.
+
+## Intuition
+
+What prediction does the result let us make? Try a simple case.
 
 ## Argument
 

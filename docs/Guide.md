@@ -18,7 +18,7 @@ Split a note when a reader could seek, cite or revise the new piece independentl
 
 ## Write for two entrances
 
-Start with a prediction, then show enough work to answer it locally. Offer the formal section near the top via a heading link. A reader arriving at that heading should find the domain, notation, assumptions and quantifiers there. When the notation differs from the original, give both forms once.
+Open concepts with Definition followed by Properties. Open results with Statement and its immediate consequences. Then give Intuition and a worked example. Keep the Intuition shortcut visible for readers who want the concrete case first. Standalone exercises can start with a prediction. A reader arriving at that heading should find the domain, notation, assumptions and quantifiers there. When the notation differs from the original, give both forms once.
 
 Use a wrong turn that produces a measurable difference. Revealing a vertex gives odds 5/4. Conditioning on its value being zero gives 9/4. A reader who computes 9/4 has revealed exactly which distinction needs explaining.
 

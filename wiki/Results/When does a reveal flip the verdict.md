@@ -6,11 +6,15 @@ kind: result
 status: draft
 ---
 
-The judge can move toward zero and still prefer one. How big a head start can one have before the neighbour fails to overturn it?
-
 ## Statement
 
-Keep the neighbour and agreement weights of [[A verdict flips]]. Allow arbitrary positive target weights $(a,b)$ with $r=a/b<1$. The reveal flips the winner exactly when $3/5<r<1$.
+Consider a binary target with one neighbour of weights $(3,1)$ for values zero and one. Agreement has weight 3 and disagreement has weight 1. Allow arbitrary positive target weights $(a,b)$ with $r=a/b<1$. Introducing the neighbour without observing its value multiplies the odds for zero by $5/3$. The reveal flips the winner exactly when $3/5<r<1$.
+
+## Intuition
+
+The judge can move toward zero and still prefer one. How big a head start can one have before the neighbour fails to overturn it?
+
+See [[A verdict flips]] for the four possible assignments.
 
 ## Derivation
 

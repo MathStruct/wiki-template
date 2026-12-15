@@ -7,13 +7,45 @@ status: draft
 tags: [definition, example, theorem, proof, program]
 ---
 
+## Definition
+
+For [categories](https://mathstruct.org/CategoryTheory-ML-Wiki/Category) $C,D$, a **covariant functor** $F:C\to D$ assigns each object $x$ of $C$ an object $Fx$ of $D$ and each arrow $f:x\to y$ an arrow $Ff:Fx\to Fy$. For each $x$ and every composable pair $f:x\to y$, $g:y\to z$ it satisfies
+$$
+F(1_x)=1_{Fx},\qquad F(g\circ f)=Fg\circ Ff.
+$$
+Here $1_x$ is the identity on $x$. Both $g\circ f$ and $f\mathbin{;}g$ mean **first $f$, then $g$**. In the source wiki's notation the second law is $F(f\mathbin{;}g)=Ff\mathbin{;}Fg$.
+
+## Properties
+
+### What survives translation?
+
+If $u$ has inverse $v$, then $Fv\circ Fu=F(v\circ u)=F(1)=1$ and likewise $Fu\circ Fv=1$. Thus functors preserve isomorphisms.
+
+The functor to the terminal category collapses every object and arrow. In the other direction a functor from the terminal category picks one object and need not hit the others. Functors can model one category inside another, and a [natural transformation](https://mathstruct.org/CategoryTheory-ML-Wiki/Natural-Transformation) compares two such functors with common domain and codomain.
+
+### Why functors compose
+
+Given $F:C\to D$ and $G:D\to E$, define $GF$ by $x\mapsto G(Fx)$ and $f\mapsto G(Ff)$. Then
+$$
+G(F(1_x))=G(1_{Fx})=1_{GFx},\qquad
+G(F(s\circ r))=G(Fs\circ Fr)=GFs\circ GFr.
+$$
+Associativity and the unit laws hold on objects and arrows by ordinary function composition. Small categories and functors therefore form the [category of categories](https://mathstruct.org/CategoryTheory-ML-Wiki/Category-of-Categories), called `KittenC` in Kittenlab. See [Exercise 3.43](https://mathstruct.org/CategoryTheory-ML-Wiki/Exercises/7S-Chapter-3-Exercises#exercise-343).
+
+### Which extra properties matter?
+
+- **Full** and **faithful** mean respectively surjective and injective on each hom-set. **Essentially surjective** means every target object is isomorphic to an image. Together these characterize [equivalence](https://mathstruct.org/CategoryTheory-ML-Wiki/Equivalence-of-Categories) in the usual setting with choice. The [Yoneda embedding](https://mathstruct.org/CategoryTheory-ML-Wiki/Yoneda-Embedding) is fully faithful.
+- A map of generating graphs into the underlying graph of a category extends uniquely from the [free category](https://mathstruct.org/CategoryTheory-ML-Wiki/Free-Category). A [diagram](https://mathstruct.org/CategoryTheory-ML-Wiki/Diagram) of shape $J$ in $C$ is a functor $J\to C$.
+- Preserving all small [limits](https://mathstruct.org/CategoryTheory-ML-Wiki/Limit) is called continuity, preserving all small [colimits](https://mathstruct.org/CategoryTheory-ML-Wiki/Colimit) cocontinuity. [Right adjoints preserve limits](https://mathstruct.org/CategoryTheory-ML-Wiki/Right-Adjoints-Preserve-Limits) wherever they exist.
+- [Monoidal functors](https://mathstruct.org/CategoryTheory-ML-Wiki/Monoidal-Functor) carry additional tensor and unit data. [Strength](https://mathstruct.org/CategoryTheory-ML-Wiki/Functorial-Strength) connects a functor with the ambient tensor and [enrichment](https://mathstruct.org/CategoryTheory-ML-Wiki/Enriched-Functor). In the usual total, lawful Haskell model, `strength (e, xs) = fmap (\x -> (e, x)) xs` supplies product strength. A class declaration alone does not establish its laws.
+
+## Intuition
+
 **If I tell you where every station goes on a new map, have I told you where every journey goes?** Suppose the old map has one line from A to B. The new one has two lines from X to Y, local and express. Even after choosing A ↦ X and B ↦ Y, you still have to pick a line.
 
 So there are **two choices**. A **functor** translates both stations and journeys. It has to give the same answer whether you translate a trip all at once or one leg at a time.
 
-[[Functor#Definition|Formal definition]] · [[Functor#Examples|Examples]] · [[Functor#Properties|Properties]] · [[Functors in code|Code]]
-
-## What can go wrong?
+### What can go wrong?
 
 In a category, stations play the role of **objects**. Journeys play the role of **arrows**. Each station has an identity journey, staying put. Composing journeys means following one by the next. Joining three legs in either grouping gives the same journey.
 
@@ -22,14 +54,6 @@ Imagine a third station C. Your source treats the direct trip A → C as equal t
 **The local line followed by the shuttle.** Choosing a different express route with the same endpoints would break the source equality. The equality is an assumption about this map. In a map recording every route separately, a direct train and a two-leg journey could be distinct.
 
 Try [[Two functors with the same object map|changing just the available lines]].
-
-## Definition
-
-For [categories](https://mathstruct.org/CategoryTheory-ML-Wiki/Category) $C,D$, a **covariant functor** $F:C\to D$ assigns each object $x$ of $C$ an object $Fx$ of $D$ and each arrow $f:x\to y$ an arrow $Ff:Fx\to Fy$. For each $x$ and every composable pair $f:x\to y$, $g:y\to z$ it satisfies
-$$
-F(1_x)=1_{Fx},\qquad F(g\circ f)=Fg\circ Ff.
-$$
-Here $1_x$ is the identity on $x$. Both $g\circ f$ and $f\mathbin{;}g$ mean **first $f$, then $g$**. In the source wiki's notation the second law is $F(f\mathbin{;}g)=Ff\mathbin{;}Fg$.
 
 ```tikz
 \usepackage{tikz-cd}
@@ -60,29 +84,9 @@ Read off $(1,2,1)$, just $g\circ f$. In general the only contributing index in $
 
 For examples involving graphs, databases, programming and topology, see [[Functor examples by construction]]. Between [monoids](https://mathstruct.org/CategoryTheory-ML-Wiki/Monoid) viewed as one-object categories the two laws say exactly that the arrow map preserves the unit and multiplication.
 
-## Properties
+### What does an invariant tell us?
 
-### What survives translation?
-
-If $u$ has inverse $v$, then $Fv\circ Fu=F(v\circ u)=F(1)=1$ and likewise $Fu\circ Fv=1$. Thus functors preserve isomorphisms. For example, isomorphic directed graphs have bijective vertex sets. Different vertex counts rule out an isomorphism. **Equal counts do not prove one**. A single isolated vertex and a vertex with a loop have the same vertex count.
-
-The functor to the terminal category collapses every object and arrow. In the other direction a functor from the terminal category picks one object and need not hit the others. Functors can model one category inside another, and a [natural transformation](https://mathstruct.org/CategoryTheory-ML-Wiki/Natural-Transformation) compares two such functors with common domain and codomain.
-
-### Why functors compose
-
-Given $F:C\to D$ and $G:D\to E$, define $GF$ by $x\mapsto G(Fx)$ and $f\mapsto G(Ff)$. Then
-$$
-G(F(1_x))=G(1_{Fx})=1_{GFx},\qquad
-G(F(s\circ r))=G(Fs\circ Fr)=GFs\circ GFr.
-$$
-Associativity and the unit laws hold on objects and arrows by ordinary function composition. Small categories and functors therefore form the [category of categories](https://mathstruct.org/CategoryTheory-ML-Wiki/Category-of-Categories), called `KittenC` in Kittenlab. See [Exercise 3.43](https://mathstruct.org/CategoryTheory-ML-Wiki/Exercises/7S-Chapter-3-Exercises#exercise-343).
-
-### Which extra properties matter?
-
-- **Full** and **faithful** mean respectively surjective and injective on each hom-set. **Essentially surjective** means every target object is isomorphic to an image. Together these characterize [equivalence](https://mathstruct.org/CategoryTheory-ML-Wiki/Equivalence-of-Categories) in the usual setting with choice. The [Yoneda embedding](https://mathstruct.org/CategoryTheory-ML-Wiki/Yoneda-Embedding) is fully faithful.
-- A map of generating graphs into the underlying graph of a category extends uniquely from the [free category](https://mathstruct.org/CategoryTheory-ML-Wiki/Free-Category). A [diagram](https://mathstruct.org/CategoryTheory-ML-Wiki/Diagram) of shape $J$ in $C$ is a functor $J\to C$.
-- Preserving all small [limits](https://mathstruct.org/CategoryTheory-ML-Wiki/Limit) is called continuity, preserving all small [colimits](https://mathstruct.org/CategoryTheory-ML-Wiki/Colimit) cocontinuity. [Right adjoints preserve limits](https://mathstruct.org/CategoryTheory-ML-Wiki/Right-Adjoints-Preserve-Limits) wherever they exist.
-- [Monoidal functors](https://mathstruct.org/CategoryTheory-ML-Wiki/Monoidal-Functor) carry additional tensor and unit data. [Strength](https://mathstruct.org/CategoryTheory-ML-Wiki/Functorial-Strength) connects a functor with the ambient tensor and [enrichment](https://mathstruct.org/CategoryTheory-ML-Wiki/Enriched-Functor). In the usual total, lawful Haskell model, `strength (e, xs) = fmap (\x -> (e, x)) xs` supplies product strength. A class declaration alone does not establish its laws.
+For example, isomorphic directed graphs have bijective vertex sets. Different vertex counts rule out an isomorphism. **Equal counts do not prove one**. A single isolated vertex and a vertex with a loop have the same vertex count.
 
 ## Implementations
 

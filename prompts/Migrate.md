@@ -41,6 +41,7 @@ answer and a link. Keep deferred material intact. Never silently remove an
 exercise, code tab, proof condition or attribution. Add editorial material
 as draft. Use a planned stub for a known gap if the target permits it.
 
+Put Definition and Properties first in concepts, and Statement with its consequences first in results. Move analogies and examples below the formal material. Preserve existing anchors.
 Give a local answer before each optional detour. Group a long catalogue by
 what the reader wants to do. Cite corrections separately from the source.
 For every code tab preserve the teaching purpose and distinguish a sketch,

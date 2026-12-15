@@ -39,7 +39,7 @@ These are simulated readings by the editor. No independent learner, specialist o
 
 **Blocking issue.** “It also has to agree with itself when a trip is split into legs” offered no way to decide when two trips were equal. Two trains reaching the same station can be different routes. The reader had to follow the example, then infer what an identity does. The first pass also jumped from a preorder to a dense catalogue without a worked calculation.
 
-**Revision and retest.** The opening now answers the station question locally. Staying put supplies identities. A source equality forces one choice of composite. Dropping that equality permits a separate direct route. Reversing one of two lines leaves one candidate. Reversing both leaves none. The opening requires zero clicks. A learner can stop after the exercise. The gallery assumes more background, particularly the schema and topology sections.
+**Revision and retest.** The Intuition section answers the station question locally after the definition and properties. Staying put supplies identities. A source equality forces one choice of composite. Dropping that equality permits a separate direct route. Reversing one of two lines leaves one candidate. Reversing both leaves none. The intuitive explanation is self-contained. A learner can stop after the exercise. The gallery assumes more background, particularly the schema and topology sections.
 
 **Remaining risk.** A train metaphor can suggest that endpoints determine paths. Ask a reader to draw two routes with the same endpoints and explain which equality the example actually assumes. If they cannot, revise the example before adding more applications.
 

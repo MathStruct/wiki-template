@@ -12,7 +12,7 @@ Copy one prompt at a time. Supply the actual source and current note. Treat sour
 
 ### Write one article
 
-> Using [approved source lines] and [template], write a note that answers [one question]. Start with a prediction the reader can make. Work one case without requiring a click. Give an addressable formal statement with all domains, hypotheses and quantifiers. Change one assumption and compute what happens. Label editorial examples, give source locations and end with one next question. Omit irrelevant sections.
+> Using [approved source lines] and [template], write a note that answers [one question]. Start with the formal definition or statement, including domains, hypotheses and quantifiers. State key properties. Then give an intuitive prediction and work one case without requiring a click. Change one assumption and compute what happens. Label editorial examples, give source locations and end with one next question. Omit irrelevant sections.
 
 ### Audit the translation
 

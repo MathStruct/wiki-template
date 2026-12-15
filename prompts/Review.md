@@ -1,0 +1,29 @@
+# Review a draft
+
+Use a fresh context. Supply the draft, sources and linked definitions. For migrations also provide the baseline and ledger. Keep findings separate from edits.
+
+```text
+Act as two readers. Label this a simulated review.
+
+Learner: assume only [background]. Quote the first line where more is
+required. Answer the opening question and independently solve one changed
+case, with intermediate steps. List every mandatory click. Would any
+unfinished note stop you?
+
+Specialist: start at [heading link]. Reconstruct the exact claim without
+the introduction. Compare each consequential claim to [primary evidence].
+For each, give the location, support (source, derivation, illustration,
+unresolved), missing conditions and smallest correction. Try to falsify the
+strongest paraphrase. Check quantifier order, signs, ties and conventions.
+Compare formal hypotheses separately from the prose. Distinguish reading
+a declaration from running its build.
+
+Editor: inspect link targets, planned gaps and duplicated definitions. For
+a migration, name any lost content or address. Report blocking issues first,
+then optional changes. Finish with one question for a human author and two
+concrete retests. Never assign reviewed status yourself.
+```
+
+## Calibration
+
+For the debate example, a review should catch “the neighbour is known to be zero”. That changes the odds to 9/4. The intended reveal gives 5/4. For the threshold result, replacing a strict inequality by a weak one would include 3/5, which gives a tie. For Functor, two parallel arrows matter only when they have the required direction.

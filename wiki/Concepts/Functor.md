@@ -8,7 +8,7 @@ status: draft
 
 **If I tell you where every station goes on a new map, have I told you where every journey goes?** Imagine two express lines between the same stations. A translation has to choose which line represents a trip. It also has to agree with itself when a trip is split into legs.
 
-[[Two functors with the same object map|See the smallest example]] · [[Functor#Definition|Jump to the laws]]
+[[Two functors with the same object map|See a two-station example]] · [[Functor#Definition|Jump to the laws]]
 
 ## Definition
 

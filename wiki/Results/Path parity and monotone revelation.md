@@ -16,7 +16,7 @@ In [[A verdict flips]], the target's own table prefers 1, so the direct route fr
 
 ## Statement
 
-Selected equivalence from Theorem B. Assume the pins $g,t$ are connected in the full active comparison graph. Fix the active support and preferred signs. The following are equivalent.
+Selected equivalence from Theorem B. Let $O(S)$ denote the [[Judge odds|odds for zero]] on visible claims $S$. Assume the pins $g,t$ are connected in the full active comparison graph. Fix the active support and preferred signs. The following are equivalent.
 
 1. Every simple path between the pins has the same preferred parity.
 2. There is one $\eta\in\{-1,1\}$ such that for **every** admissible strength vector and **all** transcripts $S\subseteq T$,

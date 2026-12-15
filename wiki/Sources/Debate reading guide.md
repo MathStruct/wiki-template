@@ -28,4 +28,4 @@ Could you mark the step where a reader can safely discard edges outside the path
 
 ## Proposed MathStruct experiment
 
-Compute the four weights with a tiny exhaustive oracle. Compare a model containing just the target with one containing both variables, then condition the second on the neighbour being zero. Expected odds are 3/4, 5/4 and 9/4 respectively. This is a proposed test for Lenticulum, with no assumption about its current API.
+Enumerate all four assignments and compute their weights by hand. Compare a model containing just the target with one containing both variables, then condition the second on the neighbour being zero. Expected odds are 3/4, 5/4 and 9/4 respectively. This is a proposed test for Lenticulum, with no assumption about its current API.

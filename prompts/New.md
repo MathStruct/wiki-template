@@ -20,8 +20,17 @@ a likely misunderstanding. Identify any missing evidence before drafting.
 Then give the proposed path and complete Markdown for one note. Use a stable
 unused ID, draft status and canonical links. Answer the motivating question
 without a required detour. Make the formal section readable by direct link.
-Keep domains, conventions and quantifiers explicit. Change one input or
+Translate one sentence of the analogy into a formal condition. State
+where the analogy fails. Show the action on a morphism or input, including
+its direction and type. Give one example where a tempting converse fails
+or explain why it holds. For a numerical case choose asymmetric inputs so a
+reversed convention would change the result. Keep domains, conventions and
+quantifiers explicit. Change one input or
 hypothesis and work out the consequence. Omit irrelevant template sections.
+
+When code is relevant, label each excerpt by its purpose, prerequisites,
+expected output, environment and actual check. Separate incompatible setups.
+Keep broad example catalogues on an optional route.
 
 Finally list source claims with precise locations, editorial additions,
 planned targets with their questions, and two reader tests with expected

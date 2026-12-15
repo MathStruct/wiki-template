@@ -1,5 +1,7 @@
 # MathStruct wiki template
 
+[Read the wiki](https://mathstruct.org/wiki-template/) · [Functor](https://mathstruct.org/wiki-template/Functor) · [Critical review and migration ledger](docs/Migration.md) · [Publishing](site/README.md)
+
 A small Obsidian vault for experimenting with how to explain mathematics. Try the same question two ways. Can you reproduce a result by hand? Can you check exactly what the paper claims?
 
 | I want to… | Start here |
@@ -7,7 +9,7 @@ A small Obsidian vault for experimenting with how to explain mathematics. Try th
 | Learn by calculating | [A verdict flips](wiki/Examples/A%20verdict%20flips.md) → [When does a reveal flip the verdict?](wiki/Results/When%20does%20a%20reveal%20flip%20the%20verdict.md) |
 | Check a statement | [Judge odds](wiki/Concepts/Judge%20odds.md#definition) · [Path parity](wiki/Results/Path%20parity%20and%20monotone%20revelation.md#statement) · [Paper and Lean correspondence](wiki/Sources/Debate%20reading%20guide.md) |
 | Write one new note | [Editorial guide](docs/Guide.md) → [New article prompt](prompts/New.md) → [Review](prompts/Review.md) |
-| Adapt an existing wiki | [Functor rehearsal](docs/Migration.md) → [Migration prompts](prompts/Migrate.md) → [Review](prompts/Review.md) |
+| Adapt an existing wiki | [Functor migration](docs/Migration.md) → [Migration prompts](prompts/Migrate.md) → [Review](prompts/Review.md) |
 | Work on a difficult passage | [Six focused prompts](prompts/Techniques.md) |
 
 ## Try it in ten minutes
@@ -19,7 +21,7 @@ A small Obsidian vault for experimenting with how to explain mathematics. Try th
 
 ## Reuse in another wiki
 
-Copy the templates, guide and prompts into a working branch. Keep the target's URLs, notation and publishing conventions. Apply the [migration rehearsal](docs/Migration.md) to one section before changing more. The sample notes are drafts, independent of the source projects. No site build or theme is required. For Quartz, publish the reader notes under **wiki/** and exclude **Templates/** from the content build. Check rendered routes on your own deployment.
+Copy the templates, guide and prompts into a working branch. Keep the target's URLs, notation and publishing conventions. Apply the [migration workflow](docs/Migration.md) to one section before changing more. The sample notes are drafts, independent of the source projects. No site build or theme is required. For Quartz, publish the reader notes under **wiki/** and exclude **Templates/** from the content build. Check rendered routes on your own deployment.
 
 ## Check the sample
 
@@ -32,4 +34,4 @@ python -m unittest discover -s tests
 
 The checker targets this vault's [small Markdown convention](docs/Guide.md#note-contract). Tests include intentional failures and the arithmetic behind the examples. Neither verifies a theorem, a remote reference, or a rendered website.
 
-**Experiment to run first.** Give one reader the [original Functor article](https://github.com/MathStruct/CategoryTheory-ML-Wiki/blob/e964b706a28f383fbccb7cb52cbf549a4298a58c/wiki/Functor.md) and another the [prototype](wiki/Functor.md). Ask both to construct two functors with identical object assignments. Record the first point of confusion and which links they needed. Use that evidence to revise the template.
+**Experiment to run first.** Give one reader the [original Functor article](https://github.com/MathStruct/CategoryTheory-ML-Wiki/blob/e964b706a28f383fbccb7cb52cbf549a4298a58c/wiki/Functor.md) and another the [revised article](wiki/Functor.md). Ask both to construct two functors with identical object assignments. Record the first point of confusion and which links they needed. Use that evidence to revise the template.

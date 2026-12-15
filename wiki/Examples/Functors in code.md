@@ -8,7 +8,17 @@ requires: ["[[Functor]]"]
 
 Where do objects, arrows and the two laws appear in code? Return to [[Functor#Definition|the definition]].
 
+## Predict before reading
+
+For `[Just 1, Nothing, Just 3]`, what does mapping “add one” through both layers do? The outer list keeps three positions. The inner operation keeps `Nothing` empty. The result is `[Just 2, Nothing, Just 4]`. Compare that with the last line of the Haskell tab.
+
 ## Implementations
+
+**Scope.** These adapted excerpts have not been executed in Julia, Lean or GHC here. The Python regression test checks the matrix and list arithmetic only. Original links, setup and expected outcomes follow.
+
+- **Julia** has two independent examples. The first is a sketch using the linked teaching library. Its `Int𝔽Mor` and integer matrices illustrate the mapping rule, while the linked `FinSetC` and `MatC` use different declared arrow types. This does not certify a complete library instance. For inputs `[2,1,2]` with codomain size 2 expect the three rows in [[Functor#Examples|the matrix example]]. The second example uses Catlab 0.16 in a clean session and expects `true`.
+- **Lean 4** with Mathlib should elaborate the composite and print declaration types. A successful `#check` would establish name resolution and type information, not a proof about a specific implementation.
+- **Haskell** defines its own class, so the import hides Prelude's class and method. Save as `Demo.hs` and try `ghc -fno-code Demo.hs`. A typecheck alone cannot verify the two laws.
 
 ````tabs
 tab: Julia
@@ -44,16 +54,20 @@ is_functorial(F)   # true
 ```
 tab: Lean
 ```lean
+import Mathlib
+open CategoryTheory
+variable {C : Type} [Category C]
 #check CategoryTheory.Functor    -- structure: obj, map, map_id, map_comp; notation C ⥤ D
-open CategoryTheory in
 example {C D E : Type} [Category C] [Category D] [Category E] (F : C ⥤ D) (G : D ⥤ E) : C ⥤ E := F ⋙ G
-open CategoryTheory in
 #check (Functor.id : C ⥤ C)
 -- monotone maps as functors between preorders
 #check @Monotone.functor
 ```
 tab: Haskell
 ```haskell
+module Demo where
+import Prelude hiding (Functor(..))
+
 -- DaoFP §8.3: endofunctors of Hask
 class Functor f where
   fmap :: (a -> b) -> (f a -> f b)

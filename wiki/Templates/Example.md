@@ -6,7 +6,7 @@ status: draft
 requires: []
 ---
 
-Ask for a prediction. Give all inputs, including units or conventions.
+Ask for a prediction. Give all inputs, units and conventions. Choose values that expose reversed order or a hidden assumption.
 
 ## Calculation
 
@@ -14,7 +14,7 @@ Show the decisive intermediate step and explain why it is valid.
 
 ## Change one thing
 
-Ask a question with one changed input. Give its answer and a link to the general result.
+Hold everything else fixed. Work the changed case, explain the difference and link the general result. State where the example stops generalizing.
 
 ## Sources
 

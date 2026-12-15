@@ -6,15 +6,23 @@ status: draft
 requires: []
 ---
 
-What can the reader do with this idea? Ask one question and answer it in a small case.
+Ask a question with two plausible answers. Resolve it here before linking away. Give an early jump to Definition.
+
+## What can go wrong?
+
+Name the objects and actions in the example. Identify one assumption the analogy hides. Show the exact failed step if it changes.
 
 ## Definition
 
-Give the types, notation, conditions and laws. Make this section understandable from a direct link.
+Make a direct link sufficient. Give domains, directions, conventions and laws. Translate any alternate notation on a single typed example.
 
-## Why this condition?
+## Examples
 
-Remove one condition. Show the first step that breaks and link a use of the definition.
+Work one asymmetric case. Change just one input and predict the result. Link optional families by what they do.
+
+## Properties
+
+Prove a short consequence locally. Test its converse and label any extra hypotheses.
 
 ## Sources
 

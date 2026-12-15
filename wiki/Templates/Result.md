@@ -18,7 +18,7 @@ Give a proof, or label a sketch and point to the missing steps.
 
 ## Boundary
 
-Calculate an equality case or show why a stronger claim fails.
+Test equality and the converse separately. Compute a counterexample to the strongest false reading, or state the additional hypotheses that make it true.
 
 ## Sources
 

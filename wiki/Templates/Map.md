@@ -10,7 +10,7 @@ Which question connects the pages here?
 
 ## Learn
 
-Offer a short route with an entry requirement and a test at the end.
+Offer a short route with an entry requirement, a changed example and an explicit stopping point. Keep advanced catalogues optional.
 
 ## Check
 

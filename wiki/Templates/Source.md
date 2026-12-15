@@ -10,7 +10,7 @@ Name the work and authors. State the problem and identify the contribution in th
 
 ## Reading routes
 
-Pair each reader question with a note, original notation and a precise source location.
+Pair each reader question with a note, original notation and a precise source location. Verify the published fragment. Record corrected or qualified claims separately from the author’s wording.
 
 ## Formalization
 

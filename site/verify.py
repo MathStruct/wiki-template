@@ -46,4 +46,15 @@ assert "reading-guide" in pages[root / "Functor.html"].html
 assert "https://mathstruct.org/wiki-template/Functor" in (root / "sitemap.xml").read_text()
 if errors:
     raise SystemExit("\n".join(errors))
-print(f"Checked {len(pages)} rendered pages")
+
+# Contract for the migrated article. Keep these checks with its coverage ledger.
+functor = pages[root / "Functor.html"]
+assert {"definition", "examples", "properties", "implementations", "sources"} <= functor.ids
+for marker in ("tikz-light", "tikz-dark", "#exercise-340", "#exercise-343"):
+    assert marker in functor.html, marker
+code = pages[root / "Examples/Functors-in-code.html"].html
+for language in ("Julia", "Lean", "Haskell"):
+    assert f">{language}</button>" in code, language
+assert code.count('class="tab-panel') == 3
+assert not (root / "Templates").exists()
+print(f"Checked {len(pages)} rendered pages and the Functor migration")

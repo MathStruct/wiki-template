@@ -9,6 +9,7 @@ Write down what a reader should be able to do after one page. “Understand odds
 | Identify an object | Concept | Can the reader distinguish a near miss? |
 | Apply a guarantee | Result | Can they tell whether equality is possible? |
 | Perform a calculation | Example | Can they predict what one change will do? |
+| Compare code with a definition | Implementation (example) | Are the types compatible and the verification scope explicit? |
 | Check a paper | Source | Can they trace the paraphrase to a passage? |
 | Choose a route | Map | Can they finish without an unfinished detour? |
 | Request an explanation | Planned | Is there one answerable question and a return link? |
@@ -36,12 +37,18 @@ requires: ["[[Judge odds]]"]
 ```
 
 - **id** is permanent and unique. Use lowercase letters, digits, dots and hyphens. Keep it through renames. A split keeps the original ID at the old entry point and assigns the extracted note a fresh ID.
-- **title** matches the filename without .md. Use optional **aliases** for search. Link to the canonical filename, e.g. `[[Judge odds#Definition|the formula]]`. In a table escape the pipe as `\|`.
+- **title** matches the filename without .md except for the root index, which has a descriptive site title. Use optional **aliases** for search. Link to the canonical filename, e.g. `[[Judge odds#Definition|the formula]]`. In a table escape the pipe as `\|`.
 - **kind** is concept, result, example, source or map. A planned note uses its intended kind. **status** moves from planned to draft to reviewed. Use a nonempty `reviewed_by` list of named reviewers and describe the scope in the note when reviewed. Reopen changed claims as drafts.
 - **requires** lists only other notes that must be read first. Leave it empty for self-contained routes. A topic mention, exercise and backlink are ordinary links. These can form cycles. Hard prerequisites must be acyclic.
 - Add a short planned stub for a deliberate gap. A visitor should see the question, why it matters and a way back. This keeps accidental typos visible. Never require a planned note.
 
 The checker covers these simple properties, canonical wikilinks and exact headings in ordinary prose. It skips fenced code, inline backtick spans and Templates. Use simple headings. It does not interpret arbitrary Obsidian syntax, HTML, external links or Quartz redirects. Adapt the checks to legacy conventions before applying them to another wiki.
+
+## Lessons from the [Functor trial](Migration.md)
+
+Keep the first draft available for comparison. An analogy needs a precise boundary. A route with the same endpoints can still be a different arrow. Show a changed case with one variable held fixed and one changed. To detect order errors, try a rectangular matrix. To test a converse, try two graphs with equal vertex counts but different loops.
+
+Check rendered anchors, not just filenames. Keep links to related wikis external in a standalone pilot. Restore local links if merging into the source vault. Add repeatable checks for mistakes that survive a read-through.
 
 ## Evidence and handoff
 

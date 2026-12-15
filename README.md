@@ -32,4 +32,4 @@ python -m unittest discover -s tests
 
 The checker targets this vault's [small Markdown convention](docs/Guide.md#note-contract). Tests include intentional failures and the arithmetic behind the examples. Neither verifies a theorem, a remote reference, or a rendered website.
 
-**Experiment to run first.** Give one reader the [original Functor article](https://github.com/MathStruct/CategoryTheory-ML-Wiki/blob/e964b706a28f383fbccb7cb52cbf549a4298a58c/wiki/Functor.md) and another the [prototype](wiki/Concepts/Functor.md). Ask both to construct two functors with identical object assignments. Record the first point of confusion and which links they needed. Use that evidence to revise the template.
+**Experiment to run first.** Give one reader the [original Functor article](https://github.com/MathStruct/CategoryTheory-ML-Wiki/blob/e964b706a28f383fbccb7cb52cbf549a4298a58c/wiki/Functor.md) and another the [prototype](wiki/Functor.md). Ask both to construct two functors with identical object assignments. Record the first point of confusion and which links they needed. Use that evidence to revise the template.

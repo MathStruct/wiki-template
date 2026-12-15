@@ -2,7 +2,7 @@
 
 **Goal** — Can a reader exhibit two functors that agree on objects? This is a partial prototype of a rewrite. The original remains authoritative. Nothing here replaces the old page.
 
-[Original at e964b70](https://github.com/MathStruct/CategoryTheory-ML-Wiki/blob/e964b706a28f383fbccb7cb52cbf549a4298a58c/wiki/Functor.md) · [Concept prototype](../wiki/Concepts/Functor.md) · [Example prototype](../wiki/Examples/Two%20functors%20with%20the%20same%20object%20map.md)
+[Original at e964b70](https://github.com/MathStruct/CategoryTheory-ML-Wiki/blob/e964b706a28f383fbccb7cb52cbf549a4298a58c/wiki/Functor.md) · [Concept prototype](../wiki/Functor.md) · [Example prototype](../wiki/Examples/Two%20functors%20with%20the%20same%20object%20map.md)
 
 ## Before changing anything
 

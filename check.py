@@ -49,7 +49,7 @@ def check(root):
             errors.append(f"{path}: duplicate id {key} with {ids[key]}")
         else:
             ids[key] = path
-        if meta.get("title") != name:
+        if name != "index" and meta.get("title") != name:
             errors.append(f"{path}: title must match filename")
         if meta.get("kind") not in ("concept", "result", "example", "source", "map"):
             errors.append(f"{path}: unknown kind")

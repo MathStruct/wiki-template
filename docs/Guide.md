@@ -42,7 +42,18 @@ requires: ["[[Judge odds]]"]
 - **requires** lists only other notes that must be read first. Leave it empty for self-contained routes. A topic mention, exercise and backlink are ordinary links. These can form cycles. Hard prerequisites must be acyclic.
 - Add a short planned stub for a deliberate gap. A visitor should see the question, why it matters and a way back. This keeps accidental typos visible. Never require a planned note.
 
-The checker covers these simple properties, canonical wikilinks and exact headings in ordinary prose. It skips fenced code, inline backtick spans and Templates. Use simple headings. It does not interpret arbitrary Obsidian syntax, HTML, external links or Quartz redirects. Adapt the checks to legacy conventions before applying them to another wiki.
+The checker covers these simple properties, canonical wikilinks and exact headings in ordinary prose. It skips fenced code, inline backtick spans and Templates. Use simple headings. It does not interpret arbitrary Obsidian syntax, HTML, external links or redirects. Adapt the checks to legacy conventions before applying them to another wiki.
+
+## What the published site adds
+
+The site is built with [icosahedrite](https://github.com/MathStruct/Icosahedrite/blob/main/MATHSTRUCT.md). A note can use more than plain Markdown, and still reads as text in Obsidian. Use a form only where a reader gains by it.
+
+- **Fold an answer**: a quote that begins with `[!solution]- Work it out`. `[!hint]` and `[!proof]` fold as well. A `-` closes a proof, which is open otherwise.
+- **State a theorem** that others will link to: `> [!theorem] Name`, then the statement, then `^thm-name` on a line of its own. A link to `[[Note#^thm-name]]` is named after it. Lemmas, propositions, definitions and exercises work alike. Keep the note's **Statement** or **Definition** heading, which the checks expect.
+- **Ask again later**: `> [!flashcard] Question` with the answer below. The [learning app](https://learning.mathstruct.org) offers a published wiki's flashcards only once the wiki is on its list.
+- **Show how notes relate**: `edges:` in the frontmatter, a list of entries such as `{ to: "[[Functor]]", type: requires }`, is shown beside both notes. The field **requires** above is for the checks and is not shown.
+
+**status** is shown below the title and narrows the search. Sections named Definition, Statement, Properties, Intuition, Examples, Implementations or Sources get a shortcut there.
 
 ## Lessons from the [Functor trial](Migration.md)
 

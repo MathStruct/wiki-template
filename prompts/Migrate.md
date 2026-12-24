@@ -18,7 +18,7 @@ actual incoming links from links inferred for testing.
 
 Count direct incoming references and unique referring files separately.
 Capture the literal URL fragments from the rendered document. Distinguish
-Obsidian titles, Quartz slugs and public redirects. Record all outbound
+Obsidian titles, page addresses and public redirects. Record all outbound
 targets, including exercise answers and code prerequisites. For each
 catalogue entry identify the object, the map and its direction. Flag
 overstatements rather than inheriting them as facts.

@@ -27,7 +27,7 @@ Why add both rows? The new claim is in play, but both values are still possible.
 
 **Check yourself.** Replace the agreement multiplier by 1. Does zero still win?
 
-> [!answer]- Work it out
+> [!solution]- Work it out
 > The totals are $3(3+1)=12$ and $4(3+1)=16$. The extra factor cancels. The neighbour needs a way to influence the target.
 
 Next • [[When does a reveal flip the verdict]] · [[Judge odds#Definition|General formula]]

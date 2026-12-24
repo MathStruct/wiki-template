@@ -21,7 +21,7 @@ A small Obsidian vault for experimenting with how to explain mathematics. Try th
 
 ## Reuse in another wiki
 
-Copy the templates, guide and prompts into a working branch. Keep the target's URLs, notation and publishing conventions. Apply the [migration workflow](docs/Migration.md) to one section before changing more. The sample notes are drafts, independent of the source projects. No site build or theme is required. For Quartz, publish the reader notes under **wiki/** and exclude **Templates/** from the content build. Check rendered routes on your own deployment.
+Copy the templates, guide and prompts into a working branch. Keep the target's URLs, notation and publishing conventions. Apply the [migration workflow](docs/Migration.md) to one section before changing more. The sample notes are drafts, independent of the source projects. No site build or theme is required. To publish as this wiki does, copy **site/** and the workflow too and set the options in [site.config.ts](site/site.config.ts); **Templates/** is left out of the build. Check rendered routes on your own deployment.
 
 ## Check the sample
 

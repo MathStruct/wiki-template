@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
 root = Path(__file__).parent.resolve() / "public"
+base = "/wiki-template/"  # the path in baseUrl; links within the site begin with it
 
 
 class Page(HTMLParser):
@@ -33,7 +34,10 @@ for path, page in pages.items():
         url = urlsplit(link)
         if url.scheme or url.netloc:
             continue
-        target = (path.parent / unquote(url.path)).resolve() if url.path else path
+        place = unquote(url.path)
+        if place.startswith("/") and not (place + "/").startswith(base):
+            continue  # another site of the domain
+        target = (root / place[len(base):] if place.startswith("/") else path.parent / place).resolve() if place else path
         dest = next((p for p in (target, Path(str(target) + ".html"), target / "index.html") if p in pages), None)
         if dest is None:
             if not target.is_file():
@@ -41,7 +45,7 @@ for path, page in pages.items():
         elif url.fragment and unquote(url.fragment) not in pages[dest].ids:
             errors.append(f"{path.name}: bad anchor {link}")
 
-# Use actual filenames, including spaces, rather than the normalized Quartz slugs.
+# Use actual filenames, including spaces, rather than the slugs in the addresses.
 vault = root.parent.parent / "wiki"
 prefix = "https://github.com/MathStruct/wiki-template/blob/main/wiki/"
 for note in vault.rglob("*.md"):
@@ -49,6 +53,8 @@ for note in vault.rglob("*.md"):
     if rel.parts[0] in ("Templates", ".obsidian", ".trash", "private"):
         continue
     source = prefix + quote(rel.as_posix())
+    if rel.name == "index.md":
+        continue  # the front page has no line of its own about the note
     matches = [page for page in pages.values() if source in page.links]
     if len(matches) != 1:
         errors.append(f"{note}: expected a unique source link")
@@ -64,7 +70,7 @@ for note in vault.rglob("*.md"):
         assert "#intuition" in matches[0].links, note
 
 assert "Functor#definition" in pages[root / "index.html"].html
-assert "reading-guide" in pages[root / "Functor.html"].html
+assert 'class="shortcuts"' in pages[root / "Functor.html"].html
 assert "https://mathstruct.org/wiki-template/Functor" in (root / "sitemap.xml").read_text()
 if errors:
     raise SystemExit("\n".join(errors))
